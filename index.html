@@ -1,1 +1,210 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEOFIT | Wear Confidence</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#0e0e0e;color:white;font-family:Montserrat,sans-serif}
+nav{height:80px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#111;position:sticky;top:0;z-index:10;border-bottom:1px solid #292929}
+.logo{font-size:29px;font-weight:900;letter-spacing:4px}
+.logo span{color:#c9a227}
+nav ul{display:flex;gap:30px;list-style:none}
+nav a{color:white;text-decoration:none;font-size:12px;font-weight:600}
+nav a:hover{color:#c9a227}
+.cart{border:1px solid #c9a227;padding:10px 17px;cursor:pointer;font-size:12px}
+.hero{min-height:570px;display:flex;align-items:center;padding:70px 9%;background:linear-gradient(90deg,#000 5%,#000b 45%,#0002),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{max-width:570px}
+.tag{color:#c9a227;letter-spacing:4px;font-size:12px;font-weight:700}
+.hero h1{font-size:clamp(45px,7vw,82px);line-height:1.05;margin:20px 0;font-weight:900}
+.hero h1 span{color:#c9a227}
+.hero p{color:#ccc;line-height:1.8;font-size:14px;max-width:440px}
+.btn{display:inline-block;background:#c9a227;color:#111;text-decoration:none;padding:16px 29px;margin-top:28px;font-size:12px;font-weight:800;letter-spacing:1px;border:0;cursor:pointer}
+.btn:hover{background:white}
+.section{padding:85px 7%}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head small{color:#c9a227;letter-spacing:4px;font-size:11px}
+.section-head h2{font-size:35px;margin-top:12px;font-weight:800}
+.filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.filter{background:transparent;border:1px solid #444;color:white;padding:10px 20px;cursor:pointer;font-family:inherit;font-size:11px}
+.filter.active,.filter:hover{background:#c9a227;color:#111;border-color:#c9a227}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{background:#181818;padding-bottom:20px;transition:.3s}
+.product:hover{transform:translateY(-6px)}
+.product img{width:100%;height:300px;object-fit:cover;display:block;background:#252525}
+.product-info{padding:18px}
+.product-info small{color:#c9a227;font-size:10px;letter-spacing:2px}
+.product-info h3{font-size:14px;margin:10px 0}
+.price{font-size:15px;font-weight:800}
+.add{width:100%;margin-top:16px;padding:12px;background:transparent;border:1px solid #c9a227;color:#c9a227;cursor:pointer;font-weight:700}
+.add:hover{background:#c9a227;color:#111}
+.banner{margin:20px 7% 80px;background:linear-gradient(90deg,#111,#292216);padding:65px 8%;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.banner h2{font-size:32px}
+.banner p{color:#bbb;font-size:13px;margin-top:12px}
+.about{background:#151515;text-align:center;padding:75px 12%}
+.about h2{font-size:30px;margin:15px}
+.about p{color:#aaa;line-height:1.9;font-size:13px;max-width:700px;margin:auto}
+footer{background:#080808;padding:45px 7%;text-align:center}
+footer .logo{margin-bottom:15px}
+footer p{font-size:11px;color:#888;line-height:2}
+.cart-panel{position:fixed;right:-400px;top:0;width:350px;height:100vh;background:#181818;z-index:20;padding:30px;transition:.3s;overflow:auto;box-shadow:-5px 0 30px #0008}
+.cart-panel.open{right:0}
+.cart-head{display:flex;justify-content:space-between;margin-bottom:25px}
+.cart-head button{background:none;color:white;border:0;font-size:25px;cursor:pointer}
+.cart-item{display:flex;justify-content:space-between;border-bottom:1px solid #333;padding:15px 0;font-size:12px;gap:10px}
+.cart-item button{background:none;color:#c9a227;border:0;cursor:pointer}
+.total{margin-top:25px;font-weight:800}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}nav{padding:0 4%}nav ul{gap:12px}}
+@media(max-width:550px){nav{height:auto;padding:18px;flex-wrap:wrap;gap:15px}nav ul{order:3;width:100%;justify-content:space-between}.hero{min-height:500px;padding:50px 7%}.section{padding:65px 5%}.products{gap:12px}.product img{height:210px}.product-info{padding:12px}.product-info h3{font-size:12px}.banner{margin:10px 5% 50px;flex-direction:column;align-items:flex-start}.section-head h2{font-size:27px}.cart-panel{width:100%}}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">LEO<span>FIT</span></div>
+<ul>
+<li><a href="#home">HOME</a></li>
+<li><a href="#shop">SHOP</a></li>
+<li><a href="#about">ABOUT</a></li>
+<li><a href="#contact">CONTACT</a></li>
+</ul>
+<div class="cart" onclick="toggleCart()">CART (<span id="count">0</span>)</div>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="tag">NEW COLLECTION 2026</div>
+<h1>WEAR<br>CONFIDENCE.<br><span>OWN THE STREET.</span></h1>
+<p>Discover premium streetwear designed for everyday comfort. Simple styles, bold identity, and quality you can feel.</p>
+<a href="#shop" class="btn">EXPLORE COLLECTION</a>
+</div>
+</section>
+
+<section class="section" id="shop">
+<div class="section-head">
+<small>OUR COLLECTION</small>
+<h2>SHOP THE LOOK</h2>
+</div>
+
+<div class="filters">
+<button class="filter active" onclick="filterProducts('All',this)">ALL</button>
+<button class="filter" onclick="filterProducts('T-Shirts',this)">T-SHIRTS</button>
+<button class="filter" onclick="filterProducts('Polos',this)">POLOS</button>
+<button class="filter" onclick="filterProducts('Pants',this)">PANTS</button>
+<button class="filter" onclick="filterProducts('Hoodies',this)">HOODIES</button>
+</div>
+
+<div class="products" id="products"></div>
+</section>
+
+<section class="banner">
+<div>
+<small class="tag">THE LEOFIT STANDARD</small>
+<h2>STYLE THAT SPEAKS.</h2>
+<p>Premium looks. Everyday prices. Made for your lifestyle.</p>
+</div>
+<a href="#shop" class="btn">SHOP NOW</a>
+</section>
+
+<section class="about" id="about">
+<div class="tag">WHO WE ARE</div>
+<h2>MORE THAN JUST CLOTHING.</h2>
+<p>LEOFIT is built around confidence, simplicity, and modern streetwear. We believe great style should feel comfortable and look effortless. Our goal is to bring premium-inspired fashion within everyone's reach.</p>
+</section>
+
+<footer id="contact">
+<div class="logo">LEO<span>FIT</span></div>
+<p>WEAR CONFIDENCE. OWN THE STREET.</p>
+<p>Contact: Add your business email here</p>
+<p>© 2026 LEOFIT. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<div class="cart-panel" id="cartPanel">
+<div class="cart-head">
+<h2>YOUR CART</h2>
+<button onclick="toggleCart()">×</button>
+</div>
+<div id="cartItems">Your cart is empty.</div>
+<div class="total" id="total">TOTAL: Rs. 0</div>
+<button class="btn" style="width:100%" onclick="checkout()">PLACE ORDER</button>
+</div>
+
+<script>
+const products = [
+{name:"Classic Oversized Tee",category:"T-Shirts",price:1299,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+{name:"Essential Street Tee",category:"T-Shirts",price:1299,img:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600"},
+{name:"Premium Polo Shirt",category:"Polos",price:1699,img:"https://images.unsplash.com/photo-1625910513413-5fc6e4e9b5d4?w=600"},
+{name:"Classic Everyday Polo",category:"Polos",price:1799,img:"https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=600"},
+{name:"Urban Cargo Pants",category:"Pants",price:1799,img:"https://images.unsplash.com/photo-1517438476312-10d79c077509?w=600"},
+{name:"Essential Street Pants",category:"Pants",price:1799,img:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600"},
+{name:"Classic Oversized Hoodie",category:"Hoodies",price:2199,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"},
+{name:"Premium Everyday Hoodie",category:"Hoodies",price:2499,img:"https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600"}
+];
+
+let cart=[];
+
+function renderProducts(category="All"){
+const list=category==="All"?products:products.filter(p=>p.category===category);
+document.getElementById("products").innerHTML=list.map(p=>`
+<div class="product">
+<img src="${p.img}" alt="${p.name}" loading="lazy">
+<div class="product-info">
+<small>${p.category.toUpperCase()}</small>
+<h3>${p.name}</h3>
+<div class="price">Rs. ${p.price.toLocaleString("en-PK")}</div>
+<button class="add" onclick="addToCart('${p.name}')">ADD TO CART +</button>
+</div>
+</div>`).join("");
+}
+
+function filterProducts(category,button){
+document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderProducts(category);
+}
+
+function addToCart(name){
+const item=products.find(p=>p.name===name);
+cart.push(item);
+updateCart();
+}
+
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
+}
+
+function updateCart(){
+document.getElementById("count").textContent=cart.length;
+document.getElementById("cartItems").innerHTML=cart.length?
+cart.map((p,i)=>`
+<div class="cart-item">
+<span>${p.name}<br>Rs. ${p.price.toLocaleString("en-PK")}</span>
+<button onclick="removeItem(${i})">REMOVE</button>
+</div>`).join(""):"Your cart is empty.";
+
+const total=cart.reduce((sum,p)=>sum+p.price,0);
+document.getElementById("total").textContent="TOTAL: Rs. "+total.toLocaleString("en-PK");
+}
+
+function toggleCart(){
+document.getElementById("cartPanel").classList.toggle("open");
+}
+
+function checkout(){
+if(!cart.length){alert("Your cart is empty!");return;}
+alert("Please connect your WhatsApp or checkout system to receive orders. Your total is Rs. "+cart.reduce((s,p)=>s+p.price,0));
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
+
